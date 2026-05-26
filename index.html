@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Until October 3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:#06142e;
+background-image:url('https://www.transparenttextures.com/patterns/stardust.png');
+color:#d8c3ff;
+font-family:'Poppins',sans-serif;
+text-align:center;
+padding-top:50px;
+overflow-x:hidden;
+<div class="chess">♔ ♕ ♖ ♗ ♘ ♙</div>
+}
+
+/* MOVING STARS */
+
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url('https://www.transparenttextures.com/patterns/stardust.png');
+animation:moveStars 60s linear infinite;
+opacity:0.3;
+pointer-events:none;
+z-index:-1;
+}
+
+@keyframes moveStars{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-200px);
+}
+
+}
+
+/* HEADING */
+
+h1{
+font-size:40px;
+animation:fadeIn 2s;
+}
+
+.smalltext{
+opacity:0.7;
+margin-bottom:30px;
+font-style:italic;
+}
+
+/* BOXES */
+
+.box{
+background:#13254a;
+margin:15px;
+padding:20px;
+border-radius:25px;
+box-shadow:0 0 15px rgba(216,195,255,0.2);
+transition:0.3s;
+backdrop-filter:blur(5px);
+}
+
+.box:hover{
+transform:scale(1.03);
+}
+
+/* LINKS */
+
+a{
+color:#d6ecff;
+text-decoration:none;
+font-size:20px;
+}
+
+/* COUNTDOWN */
+
+#countdown{
+font-size:30px;
+margin:30px;
+}
+
+/* FADE */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+</style>
+<div class="chess">♔ ♕ ♖ ♗ ♘ ♙</div>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1>Until October 3 🎂</h1>
+
+<p class="smalltext">
+Every move lead here.
+</p>
+The Game was Never Random.
+</p>
+
+<div id="countdown"></div>
+
+
+<!-- MAY -->
+
+<div class="box">
+<a href="may.html">
+May 🌙
+</a>
+</div>
+
+
+<!-- JUNE -->
+
+<div class="box">
+<a id="juneLink" href="#">
+🔒 June 🌧️
+</a>
+</div>
+
+
+<!-- JULY -->
+
+<div class="box">
+<a id="julyLink" href="#">
+🔒 July ⭐
+</a>
+</div>
+
+
+<!-- AUGUST -->
+
+<div class="box">
+<a id="augustLink" href="#">
+🔒 August 🌌
+</a>
+</div>
+
+
+<!-- SEPTEMBER -->
+
+<div class="box">
+<a id="septemberLink" href="#">
+🔒 September 🍂
+</a>
+</div>
+
+
+<!-- OCTOBER -->
+
+<div class="box" style="background:#311247;">
+<a id="birthdayLink" href="#">
+🔒 October 3 🎁
+</a>
+</div>
+
+
+
+<script>
+
+/* COUNTDOWN */
+
+const birthday = new Date("October 3, 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+const now = new Date().getTime();
+
+const distance = birthday - now;
+
+const days = Math.floor(distance / (1000*60*60*24));
+
+const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+
+const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+
+const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+document.getElementById("countdown").innerHTML =
+
+days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+},1000);
+
+
+
+/* TODAY */
+
+const today = new Date();
+
+
+
+/* CHOOSE YOUR OWN UNLOCK DATES */
+
+const juneUnlock =
+new Date("June 11, 2025");
+
+const julyUnlock =
+new Date("July 20, 2025");
+
+const augustUnlock =
+new Date("August 29, 2025");
+
+const septemberUnlock =
+new Date("September 18, 2025");
+
+const birthdayUnlock =
+new Date("October 3, 2025");
+
+
+
+/* JUNE */
+
+if(today >= juneUnlock){
+
+document.getElementById("juneLink").innerHTML =
+"June 🌧️";
+
+document.getElementById("juneLink").href =
+"june.html";
+
+}
+
+
+
+/* JULY */
+
+if(today >= julyUnlock){
+
+document.getElementById("julyLink").innerHTML =
+"July ⭐";
+
+document.getElementById("julyLink").href =
+"july.html";
+
+}
+
+
+
+/* AUGUST */
+
+if(today >= augustUnlock){
+
+document.getElementById("augustLink").innerHTML =
+"August 🌌";
+
+document.getElementById("augustLink").href =
+"august.html";
+
+}
+
+
+
+/* SEPTEMBER */
+
+if(today >= septemberUnlock){
+
+document.getElementById("septemberLink").innerHTML =
+"September 🍂";
+
+document.getElementById("septemberLink").href =
+"september.html";
+
+}
+
+/* OCTOBER PASSWORD SYSTEM */
+
+const currentMonth = today.getMonth() + 1;
+
+if(currentMonth == 5){
+
+document.getElementById("birthdayLink").innerHTML =
+"October 3 🎁";
+
+document.getElementById("birthdayLink").href =
+"#";
+
+document.getElementById("birthdayLink").onclick =
+function(){
+
+const password = prompt(
+"Enter the final password"
+);
+
+if(password == "CHESS"){
+
+window.location.href = "october.html";
+
+}else{
+
+alert("Wrong password.");
+
+}
+
+}
+
+}
+
+
+
+
+
+</script>
+
+</body>
+</html>
